@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Performance — NegocIA Gestão (06/12/2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-dark: #0f172a;
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-soft: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --accent-blue: #2563eb;
+      --prev-bar: #cbd5e1;
+      --positive: #059669;
+      --positive-bg: #ecfdf5;
+      --positive-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --neutral-bg: #f1f5f9;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      padding: 28px 20px 56px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-banner strong {
+      font-weight: 700;
+    }
+
+    /* Top Header — Identidade NegocIA Gestão (Slate 900 + Emerald 600) */
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #112a2e 58%, #065f46 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+
+    .status-dot.demo {
+      background: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
+    }
+
+    .report-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .brand-ia {
+      color: #34d399;
+    }
+
+    .site-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .site-link {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 1px;
+    }
+
+    .site-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .tag-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Executive Verdict Card */
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .verdict-card.positive {
+      border-left: 5px solid var(--positive);
+    }
+
+    .verdict-card.neutral {
+      border-left: 5px solid var(--accent-blue);
+    }
+
+    .verdict-card.warning {
+      border-left: 5px solid var(--warning);
+    }
+
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .verdict-badge.positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    .verdict-badge.neutral {
+      background: #eff6ff;
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .verdict-badge.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .verdict-headline {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .verdict-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 760px;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 112px;
+    }
+
+    .score-ring {
+      position: relative;
+      width: 86px;
+      height: 86px;
+    }
+
+    .score-ring svg {
+      transform: rotate(-90deg);
+      width: 86px;
+      height: 86px;
+    }
+
+    .score-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .score-value span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .delta-pill.up {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .delta-pill.down {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .delta-pill.flat {
+      background: var(--neutral-bg);
+      color: var(--text-secondary);
+    }
+
+    .kpi-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Investment Strip (optional) */
+    .investment-strip {
+      background: linear-gradient(90deg, #f8fafc 0%, #ecfdf5 100%);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .inv-item-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .inv-item-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Panel / Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Funnel Grid (NegocIA Gestão) */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .funnel-stage {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .funnel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .funnel-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .funnel-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .funnel-routes {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .funnel-num-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .funnel-users {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .funnel-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f172a 0%, #059669 100%);
+    }
+
+    .funnel-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+
+    /* Chart Controls & Container */
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--neutral-bg);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    #dailyChartSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translate(-50%, -105%);
+      transition: opacity 0.12s ease;
+      z-index: 20;
+      min-width: 185px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: #6ee7b7;
+    }
+
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Paid vs Organic Bar */
+    .split-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .split-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .split-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .split-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .split-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 18px;
+    }
+
+    .split-bar-paid {
+      background: #059669;
+      height: 100%;
+    }
+
+    .split-bar-organic {
+      background: #0f172a;
+      height: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th.num,
+    td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cat-tag.paid {
+      background: var(--brand-soft);
+      color: #047857;
+      border: 1px solid var(--brand-border);
+    }
+
+    .cat-tag.organic {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Two-column layout for Pages & Devices */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .page-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .page-path {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .inline-bar-track {
+      height: 5px;
+      width: 100%;
+      max-width: 160px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .inline-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      border-radius: 999px;
+    }
+
+    /* Device List */
+    .device-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .device-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .device-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .device-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .device-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .device-bar-fill {
+      height: 100%;
+      background: #0f172a;
+      border-radius: 999px;
+    }
+
+    /* Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .insight-card.positive {
+      border-top: 3px solid var(--positive);
+    }
+
+    .insight-card.warning {
+      border-top: 3px solid var(--warning);
+    }
+
+    .insight-card.info {
+      border-top: 3px solid var(--brand-dark);
+    }
+
+    .insight-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .insight-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .insight-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .funnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .investment-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 14px 12px 36px;
+      }
+      .report-header {
+        padding: 22px 20px;
+      }
+      .header-meta {
+        align-items: flex-start;
+      }
+      .meta-pills {
+        justify-content: flex-start;
+      }
+      .verdict-card {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .funnel-grid,
+      .split-summary,
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .btn-print,
+      .segmented {
+        display: none !important;
+      }
+      .card,
+      .kpi-card,
+      .funnel-stage,
+      .verdict-card,
+      .insight-card,
+      .report-header {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+
+    <!-- Cabeçalho Executivo -->
+    <header class="report-header">
+      <div>
+        <div class="brand-kicker">
+          <span class="status-dot "></span>
+          Google Analytics 4 • Dados Oficiais
+        </div>
+        <h1 class="report-title">
+          Performance de Marketing — Negoc<span class="brand-ia">IA</span> Gestão
+        </h1>
+        <div class="site-meta-line">
+          <a class="site-link" href="https://www.negociagestao.com.br/" target="_blank" rel="noopener noreferrer">https://www.negociagestao.com.br/</a>
+          <span class="tag-chip">G-BWE8L92FPE</span>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="meta-pills">
+          <span class="meta-pill">Dia Fechado: <strong>06/12/2026</strong></span>
+          <span class="meta-pill">Semana: <strong>30/11 a 06/12/2026</strong></span>
+        </div>
+        <button class="btn-print" onclick="window.print()" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Exportar PDF / Imprimir
+        </button>
+      </div>
+    </header>
+
+    <!-- Veredito Executivo -->
+    <section class="verdict-card positive">
+      <div>
+        <div class="verdict-badge positive">Performance Positiva</div>
+        <h2 class="verdict-headline">7 usuários registrados nesta primeira semana de coleta, com engajamento de 42,9%.</h2>
+        <p class="verdict-sub">As campanhas estão trazendo público qualificado para o NegocIA Gestão e ampliando a entrada no funil frente aos 7 dias anteriores.</p>
+      </div>
+
+      <div class="score-box">
+        
+        
+        
+        <div class="score-ring">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#e2e8f0" stroke-width="7"></circle>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#059669" stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray="213.6"
+              stroke-dashoffset="59.8"></circle>
+          </svg>
+          <div class="score-value">
+            72
+            <span>/100</span>
+          </div>
+        </div>
+        <div class="score-caption">Índice de Marketing</div>
+      </div>
+    </section>
+
+    <!-- KPIs Diários -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Desempenho Diário — 06/12/2026</h2>
+        <span class="section-subtitle">Comparativo frente ao dia anterior (05/12/2026)</span>
+      </div>
+      <div class="kpi-grid">
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Usuários no Dia</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0</span>
+            <span>Média diária da semana: 1</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Novos Usuários</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0</span>
+            <span>100,0% do total do dia</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Sessões no Dia</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0</span>
+            <span>1,43 págs/sessão</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Taxa de Engajamento</div>
+          <div class="kpi-main">
+            <div class="kpi-value">42,9%</div>
+            <span class="delta-pill up">
+              &#9650;
+              +42,9 p.p.
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0,0%</span>
+            <span>Rejeição estimada: 57,1%</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Tempo Médio Engajado</div>
+          <div class="kpi-main">
+            <div class="kpi-value">0m 21s</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0m 00s</span>
+            <span>10 visualizações</span>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    <!-- KPIs Semanais -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Desempenho Semanal — Últimos 7 Dias (30/11 a 06/12/2026)</h2>
+        <span class="section-subtitle">Comparativo frente aos 7 dias anteriores (23/11 a 29/11/2026)</span>
+      </div>
+      <div class="kpi-grid">
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Usuários na Semana</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>0 recorrentes</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Novos Usuários (7d)</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>100,0% da audiência semanal</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Sessões na Semana</div>
+          <div class="kpi-main">
+            <div class="kpi-value">7</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>3 sessões engajadas</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Engajamento Semanal</div>
+          <div class="kpi-main">
+            <div class="kpi-value">42,9%</div>
+            <span class="delta-pill up">
+              &#9650;
+              +42,9 p.p.
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0,0%</span>
+            <span>Tempo médio: 0m 21s</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Visualizações de Página</div>
+          <div class="kpi-main">
+            <div class="kpi-value">10</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>1,43 págs/sessão</span>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    
+
+    
+    <!-- Funil Oficial NegocIA Gestão -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Funil de Aquisição &amp; Produto — NegocIA Gestão (7 dias)</h2>
+            <p class="section-subtitle">Jornada real dos usuários: da Landing Page até o Cadastro, Uso do App e Checkout</p>
+          </div>
+        </div>
+        <div class="funnel-grid">
+          
+          <article class="funnel-stage">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 1</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Landing Page</div>
+              <div class="funnel-routes" title="/">/</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">7</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 100.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>Topo do funil</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 2</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Cadastro / Trial 15d</div>
+              <div class="funnel-routes" title="/cadastro, /onboarding">/cadastro, /onboarding</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">1</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 14.3%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>14,3% da etapa anterior</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 3</span>
+                <span class="delta-pill flat">0,0%</span>
+              </div>
+              <div class="funnel-label">Uso do App</div>
+              <div class="funnel-routes" title="/dashboard, /fechamento, /vendas...">/dashboard, /fechamento, /vendas...</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">0</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 0.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>0,0% da etapa anterior</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 4</span>
+                <span class="delta-pill flat">0,0%</span>
+              </div>
+              <div class="funnel-label">Checkout / Assinatura</div>
+              <div class="funnel-routes" title="/checkout">/checkout</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">0</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 0.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>—</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- Gráfico de Evolução Diária (14 dias) -->
+    <section class="section">
+      <div class="card">
+        <div class="chart-toolbar">
+          <div>
+            <h2 class="section-title">Evolução Diária — Últimos 14 Dias</h2>
+            <p class="section-subtitle">Acompanhe o ritmo dia a dia entre a semana anterior e a semana atual</p>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+            <div class="chart-legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#cbd5e1;"></span>
+                Semana Anterior
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#059669;"></span>
+                Semana Atual
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#0f172a;"></span>
+                Dia de Referência
+              </span>
+            </div>
+
+            <div class="segmented" id="metricSwitcher" role="tablist" aria-label="Selecionar métrica do gráfico">
+              <button type="button" class="active" data-metric="users">Usuários</button>
+              <button type="button" data-metric="sessions">Sessões</button>
+              <button type="button" data-metric="new_users">Novos Usuários</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="dailyChartSvg" viewBox="0 0 1080 300" aria-label="Gráfico de evolução diária dos últimos 14 dias"></svg>
+          <div id="chartTooltip" class="chart-tooltip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canais de Aquisição (Mídia Paga vs Orgânico) -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Canais de Aquisição — Retorno por Origem de Tráfego (7 dias)</h2>
+            <p class="section-subtitle">Comparação entre tráfego pago e canais orgânicos para medir o efeito das campanhas</p>
+          </div>
+        </div>
+
+        <div class="split-summary">
+          <div class="split-box">
+            <div>
+              <div class="split-label">Mídia Paga (Meta Ads, Google Ads, etc.)</div>
+              <div class="split-val">5 usuários <span style="font-size:13px;font-weight:600;color:#64748b;">(71,4%)</span></div>
+            </div>
+            <span class="delta-pill up">Novo</span>
+          </div>
+          <div class="split-box">
+            <div>
+              <div class="split-label">Tráfego Orgânico, Direto e Referências</div>
+              <div class="split-val">2 usuários <span style="font-size:13px;font-weight:600;color:#64748b;">(28,6%)</span></div>
+            </div>
+            <span class="delta-pill up">Novo</span>
+          </div>
+        </div>
+
+        <div class="split-bar-track" aria-label="Proporção entre mídia paga e tráfego orgânico">
+          <div class="split-bar-paid" style="width: 71.4%;"></div>
+          <div class="split-bar-organic" style="width: 28.6%;"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Canal de Origem</th>
+                <th>Tipo</th>
+                <th class="num">Usuários (7d)</th>
+                <th class="num">Sem. Anterior</th>
+                <th class="num">Variação</th>
+                <th class="num">Participação</th>
+                <th class="num">Sessões</th>
+                <th class="num">Engajamento</th>
+                <th class="num">Tempo Médio</th>
+                <th class="num">Eventos-Chave</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td><strong>Mídia Paga Social (Meta/Instagram)</strong></td>
+                <td>
+                  <span class="cat-tag paid">Mídia Paga</span>
+                </td>
+                <td class="num"><strong>5</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">71,4%</td>
+                <td class="num">5</td>
+                <td class="num">40,0%</td>
+                <td class="num">0m 28s</td>
+                <td class="num">0</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Tráfego Direto</strong></td>
+                <td>
+                  <span class="cat-tag organic">Orgânico / Direto</span>
+                </td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">28,6%</td>
+                <td class="num">2</td>
+                <td class="num">50,0%</td>
+                <td class="num">0m 04s</td>
+                <td class="num">0</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Páginas Mais Acessadas e Dispositivos -->
+    <section class="section two-col">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Páginas Mais Visitadas (Últimos 7 Dias)</h2>
+            <p class="section-subtitle">Desempenho por rota do site e do aplicativo</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Página</th>
+                <th class="num">Usuários</th>
+                <th class="num">Visualizações</th>
+                <th class="num">Engajamento</th>
+                <th class="num">Tempo Médio</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Consultor Financeiro Inteligente e Lucro Real para PMEs</div>
+                  <div class="page-path">/</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>7</strong></td>
+                <td class="num">9</td>
+                <td class="num">42,9%</td>
+                <td class="num">0m 12s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Cadastro de Empresa | NegocIA Gestão | NegocIA Gestão</div>
+                  <div class="page-path">/cadastro</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 14.3%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">1</td>
+                <td class="num">100,0%</td>
+                <td class="num">1m 04s</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Acesso por Dispositivo</h2>
+            <p class="section-subtitle">Perfil técnico da audiência semanal</p>
+          </div>
+        </div>
+        <div class="device-list">
+          
+          <div>
+            <div class="device-row-top">
+              <span class="device-name">Celular (Mobile)</span>
+              <span><strong>85,7%</strong></span>
+            </div>
+            <div class="device-bar">
+              <div class="device-bar-fill" style="width: 85.7%;"></div>
+            </div>
+            <div class="device-meta">
+              <span>6 usuários • 6 sessões</span>
+              <span>Engaj.: 33,3%</span>
+            </div>
+          </div>
+          
+          <div>
+            <div class="device-row-top">
+              <span class="device-name">Computador (Desktop)</span>
+              <span><strong>14,3%</strong></span>
+            </div>
+            <div class="device-bar">
+              <div class="device-bar-fill" style="width: 14.3%;"></div>
+            </div>
+            <div class="device-meta">
+              <span>1 usuários • 1 sessões</span>
+              <span>Engaj.: 100,0%</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Localidade / Cidades dos Usuários -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Localidade dos Usuários — Principais Cidades (Últimos 7 Dias)</h2>
+            <p class="section-subtitle">Distribuição geográfica de quem acessou o site para validar a segmentação regional das campanhas</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cidade</th>
+                <th>Estado / País</th>
+                <th class="num">Usuários</th>
+                <th class="num">Participação</th>
+                <th class="num">Sessões</th>
+                <th class="num">Engajamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Não identificada</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">—</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Braganca</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Para • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Cascavel</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Parana • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Ipiau</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Bahia • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Passo Fundo</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Rio Grande do Sul • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Porto Velho</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Rondonia • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Sorocaba</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Sao Paulo • Brasil</td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num">14,3%</td>
+                <td class="num">1</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnóstico Automático -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Diagnóstico Executivo &amp; Pontos de Ação</h2>
+        <span class="section-subtitle">Leitura automática gerada a partir dos indicadores diários, semanais e do funil</span>
+      </div>
+      <div class="insights-grid">
+        
+        <article class="insight-card positive">
+          <div class="insight-tag">Funil NegocIA Gestão</div>
+          <h3 class="insight-title">14,3% dos visitantes da Landing avançaram para Cadastro/Trial</h3>
+          <p class="insight-body">Foram 1 usuários em /cadastro e /onboarding (Novo vs semana anterior) a partir de 7 visitantes na página inicial.</p>
+        </article>
+        
+        <article class="insight-card positive">
+          <div class="insight-tag">Destaque Diário</div>
+          <h3 class="insight-title">Último dia fechou +600,0% acima da média semanal</h3>
+          <p class="insight-body">O dia 06/12/2026 registrou 7 usuários contra a média de 1 usuários/dia da semana (Novo vs dia anterior).</p>
+        </article>
+        
+        <article class="insight-card positive">
+          <div class="insight-tag">Investimento em Mídia</div>
+          <h3 class="insight-title">Mídia paga respondeu por 71,4% dos usuários (Novo)</h3>
+          <p class="insight-body">Canais pagos trouxeram 5 usuários na semana. Use UTMs consistentes nos anúncios do Meta Ads e Google Ads para medir exatamente qual campanha gera mais cadastros.</p>
+        </article>
+        
+        <article class="insight-card warning">
+          <div class="insight-tag">Oportunidade de Otimização</div>
+          <h3 class="insight-title">Taxa de engajamento em 42,9% pode melhorar</h3>
+          <p class="insight-body">Quando o engajamento fica abaixo de 60%, parte do orçamento de marketing pode estar indo para cliques pouco qualificados. Revise a segmentação dos anúncios e a primeira dobra da Landing Page no celular.</p>
+        </article>
+        
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <div>
+        <strong>NegocIA Gestão</strong> • Propriedade GA4: <code>567648552</code> • Tag: <code>G-BWE8L92FPE</code>
+      </div>
+      <div>
+        Relatório gerado automaticamente em 07/12/2026 às 08:20
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const series = [{"index": 0, "date_iso": "2026-11-23", "date_short": "23/11", "weekday": "Seg", "weekday_full": "Segunda-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 1, "date_iso": "2026-11-24", "date_short": "24/11", "weekday": "Ter", "weekday_full": "Terça-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 2, "date_iso": "2026-11-25", "date_short": "25/11", "weekday": "Qua", "weekday_full": "Quarta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 3, "date_iso": "2026-11-26", "date_short": "26/11", "weekday": "Qui", "weekday_full": "Quinta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 4, "date_iso": "2026-11-27", "date_short": "27/11", "weekday": "Sex", "weekday_full": "Sexta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 5, "date_iso": "2026-11-28", "date_short": "28/11", "weekday": "Sáb", "weekday_full": "Sábado", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 6, "date_iso": "2026-11-29", "date_short": "29/11", "weekday": "Dom", "weekday_full": "Domingo", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 7, "date_iso": "2026-11-30", "date_short": "30/11", "weekday": "Seg", "weekday_full": "Segunda-feira", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 8, "date_iso": "2026-12-01", "date_short": "01/12", "weekday": "Ter", "weekday_full": "Terça-feira", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 9, "date_iso": "2026-12-02", "date_short": "02/12", "weekday": "Qua", "weekday_full": "Quarta-feira", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 10, "date_iso": "2026-12-03", "date_short": "03/12", "weekday": "Qui", "weekday_full": "Quinta-feira", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 11, "date_iso": "2026-12-04", "date_short": "04/12", "weekday": "Sex", "weekday_full": "Sexta-feira", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 12, "date_iso": "2026-12-05", "date_short": "05/12", "weekday": "Sáb", "weekday_full": "Sábado", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 13, "date_iso": "2026-12-06", "date_short": "06/12", "weekday": "Dom", "weekday_full": "Domingo", "is_current_week": true, "users": 7, "new_users": 7, "sessions": 7, "engagement_rate": 42.9, "views": 10}];
+      const svg = document.getElementById("dailyChartSvg");
+      const tooltip = document.getElementById("chartTooltip");
+      const switcher = document.getElementById("metricSwitcher");
+
+      if (!svg || !Array.isArray(series) || series.length === 0) return;
+
+      let activeMetric = "users";
+
+      function formatInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function renderChart(metric) {
+        const W = 1080;
+        const H = 300;
+        const pad = { top: 28, right: 24, bottom: 54, left: 54 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const values = series.map((d) => Number(d[metric] || 0));
+        const rawMax = Math.max(...values, 10);
+        const step = Math.pow(10, Math.floor(Math.log10(rawMax)));
+        const maxVal = Math.ceil(rawMax / (step / 2)) * (step / 2);
+
+        const currWeekVals = series.filter((d) => d.is_current_week).map((d) => Number(d[metric] || 0));
+        const currAvg = currWeekVals.length
+          ? currWeekVals.reduce((a, b) => a + b, 0) / currWeekVals.length
+          : 0;
+
+        const ns = "http://www.w3.org/2000/svg";
+        svg.innerHTML = "";
+
+        function el(tag, attrs, textContent) {
+          const node = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs || {})) {
+            node.setAttribute(k, String(v));
+          }
+          if (textContent !== undefined) node.textContent = textContent;
+          return node;
+        }
+
+        const gridTicks = 4;
+        for (let i = 0; i <= gridTicks; i++) {
+          const frac = i / gridTicks;
+          const val = maxVal * (1 - frac);
+          const y = pad.top + plotH * frac;
+
+          svg.appendChild(
+            el("line", {
+              x1: pad.left,
+              y1: y,
+              x2: W - pad.right,
+              y2: y,
+              stroke: i === gridTicks ? "#cbd5e1" : "#eef2f6",
+              "stroke-width": 1
+            })
+          );
+
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: pad.left - 10,
+                y: y + 4,
+                "text-anchor": "end",
+                fill: "#64748b",
+                "font-size": 11.5,
+                "font-weight": 500
+              },
+              formatInt(val)
+            )
+          );
+        }
+
+        const n = series.length;
+        const slotW = plotW / n;
+        const barW = Math.min(44, slotW * 0.58);
+
+        const splitIdx = series.findIndex((d) => d.is_current_week);
+        if (splitIdx > 0) {
+          const splitX = pad.left + splitIdx * slotW;
+          svg.appendChild(
+            el("line", {
+              x1: splitX,
+              y1: pad.top - 10,
+              x2: splitX,
+              y2: pad.top + plotH,
+              stroke: "#94a3b8",
+              "stroke-width": 1,
+              "stroke-dasharray": "4 4"
+            })
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: splitX - 8,
+                y: pad.top - 14,
+                "text-anchor": "end",
+                fill: "#64748b",
+                "font-size": 11,
+                "font-weight": 600
+              },
+              "← Semana Anterior"
+            )
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: splitX + 8,
+                y: pad.top - 14,
+                "text-anchor": "start",
+                fill: "#059669",
+                "font-size": 11,
+                "font-weight": 700
+              },
+              "Semana Atual →"
+            )
+          );
+        }
+
+        if (currAvg > 0 && splitIdx >= 0) {
+          const avgY = pad.top + plotH - (currAvg / maxVal) * plotH;
+          const startX = pad.left + splitIdx * slotW + 4;
+          svg.appendChild(
+            el("line", {
+              x1: startX,
+              y1: avgY,
+              x2: W - pad.right,
+              y2: avgY,
+              stroke: "#0f172a",
+              "stroke-width": 1.5,
+              "stroke-dasharray": "5 4",
+              opacity: 0.72
+            })
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: W - pad.right,
+                y: avgY - 6,
+                "text-anchor": "end",
+                fill: "#0f172a",
+                "font-size": 11,
+                "font-weight": 700
+              },
+              "Média 7d: " + formatInt(currAvg)
+            )
+          );
+        }
+
+        series.forEach((d, idx) => {
+          const val = Number(d[metric] || 0);
+          const barH = Math.max(2, (val / maxVal) * plotH);
+          const cx = pad.left + idx * slotW + slotW / 2;
+          const x = cx - barW / 2;
+          const y = pad.top + plotH - barH;
+          const isLast = idx === n - 1;
+
+          const fill = isLast ? "#0f172a" : d.is_current_week ? "#059669" : "#cbd5e1";
+
+          const g = el("g", { style: "cursor:pointer;" });
+
+          g.appendChild(
+            el("rect", {
+              x: pad.left + idx * slotW,
+              y: pad.top,
+              width: slotW,
+              height: plotH,
+              fill: "transparent"
+            })
+          );
+
+          const rect = el("rect", {
+            x: x,
+            y: y,
+            width: barW,
+            height: barH,
+            rx: 6,
+            fill: fill
+          });
+          g.appendChild(rect);
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: Math.max(pad.top + 10, y - 6),
+                "text-anchor": "middle",
+                fill: d.is_current_week ? "#0f172a" : "#64748b",
+                "font-size": 11,
+                "font-weight": isLast ? 800 : 600
+              },
+              formatInt(val)
+            )
+          );
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: pad.top + plotH + 18,
+                "text-anchor": "middle",
+                fill: isLast ? "#0f172a" : "#475569",
+                "font-size": 11.5,
+                "font-weight": isLast ? 700 : 500
+              },
+              d.date_short
+            )
+          );
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: pad.top + plotH + 34,
+                "text-anchor": "middle",
+                fill: "#94a3b8",
+                "font-size": 10.5,
+                "font-weight": 500
+              },
+              d.weekday
+            )
+          );
+
+          g.addEventListener("mouseenter", function () {
+            rect.setAttribute("opacity", "0.86");
+            const engFmt = Number(d.engagement_rate).toFixed(1).replace(".", ",") + "%";
+            tooltip.innerHTML =
+              '<div class="tooltip-title">' + d.weekday_full + " • " + d.date_short + "</div>" +
+              '<div class="tooltip-row"><span>Usuários:</span><strong>' + formatInt(d.users) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Novos usuários:</span><strong>' + formatInt(d.new_users) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Sessões:</span><strong>' + formatInt(d.sessions) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Visualizações:</span><strong>' + formatInt(d.views) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Engajamento:</span><strong>' + engFmt + "</strong></div>";
+
+            const svgRect = svg.getBoundingClientRect();
+            const scaleX = svgRect.width / W;
+            const scaleY = svgRect.height / H;
+            const tipX = Math.max(96, Math.min(svgRect.width - 96, cx * scaleX));
+            const tipY = Math.max(20, y * scaleY);
+            tooltip.style.left = tipX + "px";
+            tooltip.style.top = tipY + "px";
+            tooltip.classList.add("visible");
+          });
+
+          g.addEventListener("mouseleave", function () {
+            rect.setAttribute("opacity", "1");
+            tooltip.classList.remove("visible");
+          });
+
+          svg.appendChild(g);
+        });
+      }
+
+      switcher.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          switcher.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          activeMetric = this.dataset.metric;
+          renderChart(activeMetric);
+        });
+      });
+
+      renderChart(activeMetric);
+    })();
+  </script>
+</body>
+</html>
