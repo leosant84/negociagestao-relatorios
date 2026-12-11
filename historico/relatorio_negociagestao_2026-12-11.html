@@ -1,0 +1,3592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Performance — NegocIA Gestão (11/12/2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-dark: #0f172a;
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-soft: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --accent-blue: #2563eb;
+      --prev-bar: #cbd5e1;
+      --positive: #059669;
+      --positive-bg: #ecfdf5;
+      --positive-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --neutral-bg: #f1f5f9;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      padding: 28px 20px 56px;
+      overflow-x: clip;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-banner strong {
+      font-weight: 700;
+    }
+
+    /* Top Header — Identidade NegocIA Gestão (Slate 900 + Emerald 600) */
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #112a2e 58%, #065f46 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+
+    .status-dot.demo {
+      background: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
+    }
+
+    .report-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .brand-ia {
+      color: #34d399;
+    }
+
+    .site-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .report-header > * {
+      min-width: 0;
+    }
+
+    .site-link {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 1px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .site-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .tag-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Executive Verdict Card */
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .verdict-card > * {
+      min-width: 0;
+    }
+
+    .verdict-card.positive {
+      border-left: 5px solid var(--positive);
+    }
+
+    .verdict-card.neutral {
+      border-left: 5px solid var(--accent-blue);
+    }
+
+    .verdict-card.warning {
+      border-left: 5px solid var(--warning);
+    }
+
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .verdict-badge.positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    .verdict-badge.neutral {
+      background: #eff6ff;
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .verdict-badge.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .verdict-headline {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .verdict-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 760px;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 112px;
+    }
+
+    .score-ring {
+      position: relative;
+      width: 86px;
+      height: 86px;
+    }
+
+    .score-ring svg {
+      transform: rotate(-90deg);
+      width: 86px;
+      height: 86px;
+    }
+
+    .score-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .score-value span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .delta-pill.up {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .delta-pill.down {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .delta-pill.flat {
+      background: var(--neutral-bg);
+      color: var(--text-secondary);
+    }
+
+    .kpi-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Investment Strip (optional) */
+    .investment-strip {
+      background: linear-gradient(90deg, #f8fafc 0%, #ecfdf5 100%);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .inv-item-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+
+    .inv-item-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Panel / Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Funnel Grid (NegocIA Gestão — 5 etapas) */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .funnel-stage {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      min-width: 0;
+    }
+
+    .funnel-stage.is-conversion {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: var(--brand-border);
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.08);
+    }
+
+    .funnel-stage.is-conversion .funnel-step-num {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .funnel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .funnel-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .funnel-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .funnel-routes {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .funnel-num-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .funnel-users {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .funnel-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f172a 0%, #059669 100%);
+    }
+
+    .funnel-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+
+    /* Landing Page Section Engagement (section_view) */
+    .callout-strip {
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .callout-strip.warning {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #92400e;
+    }
+
+    .callout-strip.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .callout-strip strong {
+      font-weight: 700;
+    }
+
+    .callout-strip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .section-depth-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .depth-row {
+      display: grid;
+      grid-template-columns: 32px minmax(170px, 1.35fr) minmax(140px, 1.5fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .depth-row.biggest-drop {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .depth-order {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .depth-row.biggest-drop .depth-order {
+      background: var(--warning);
+    }
+
+    .depth-info {
+      min-width: 0;
+    }
+
+    .depth-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .depth-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .depth-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .depth-bar-col {
+      min-width: 0;
+    }
+
+    .depth-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .depth-bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .depth-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f172a 0%, #059669 100%);
+    }
+
+    .depth-row.biggest-drop .depth-bar-fill {
+      background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+    }
+
+    .depth-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .depth-users-box {
+      text-align: right;
+      min-width: 78px;
+    }
+
+    .depth-users-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .depth-users-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .drop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--neutral-bg);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 116px;
+      justify-content: center;
+    }
+
+    .drop-pill.biggest {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+    }
+
+    /* Micro-conversions & Signup Errors */
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .micro-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .micro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .micro-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .micro-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .micro-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .micro-val {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .micro-footer {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .error-health-strip {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .error-health-strip.positive {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+    }
+
+    .error-health-strip.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+
+    .error-strip-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .error-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .error-badge.positive {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .error-badge.danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .error-strip-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .error-strip-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .error-strip-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .error-stat {
+      text-align: right;
+    }
+
+    .error-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .error-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    /* Chart Controls & Container */
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--neutral-bg);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+
+    .mobile-scroll-hint {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    #dailyChartSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translate(-50%, -105%);
+      transition: opacity 0.12s ease;
+      z-index: 20;
+      min-width: 185px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: #6ee7b7;
+    }
+
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Paid vs Organic Bar */
+    .split-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .split-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .split-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .split-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .split-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 18px;
+    }
+
+    .split-bar-paid {
+      background: #059669;
+      height: 100%;
+    }
+
+    .split-bar-organic {
+      background: #0f172a;
+      height: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th.num,
+    td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cat-tag.paid {
+      background: var(--brand-soft);
+      color: #047857;
+      border: 1px solid var(--brand-border);
+    }
+
+    .cat-tag.organic {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Two-column layout for Pages & Devices */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .two-col > * {
+      min-width: 0;
+    }
+
+    .page-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .page-path {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .inline-bar-track {
+      height: 5px;
+      width: 100%;
+      max-width: 160px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .inline-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      border-radius: 999px;
+    }
+
+    /* Device List */
+    .device-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .device-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .device-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .device-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .device-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .device-bar-fill {
+      height: 100%;
+      background: #0f172a;
+      border-radius: 999px;
+    }
+
+    /* Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .insight-card.positive {
+      border-top: 3px solid var(--positive);
+    }
+
+    .insight-card.warning {
+      border-top: 3px solid var(--warning);
+    }
+
+    .insight-card.info {
+      border-top: 3px solid var(--brand-dark);
+    }
+
+    .insight-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .insight-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .insight-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1140px) {
+      .funnel-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .funnel-grid,
+      .micro-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .funnel-grid .funnel-stage:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .investment-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .depth-row {
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+      }
+      .depth-bar-col {
+        grid-column: 2 / -1;
+        order: 4;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px 12px 36px;
+      }
+
+      .demo-banner {
+        padding: 10px 14px;
+        font-size: 12.5px;
+        margin-bottom: 14px;
+      }
+
+      .report-header {
+        padding: 20px 16px;
+        gap: 16px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+      }
+
+      .brand-kicker {
+        font-size: 11px;
+        margin-bottom: 6px;
+      }
+
+      .report-title {
+        font-size: 21px;
+        line-height: 1.25;
+      }
+
+      .site-meta-line {
+        font-size: 12.5px;
+        gap: 8px;
+      }
+
+      .header-meta {
+        width: 100%;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .meta-pills {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+
+      .meta-pill {
+        font-size: 11.5px;
+        padding: 5px 10px;
+      }
+
+      .btn-print {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .verdict-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px 16px;
+        gap: 16px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+      }
+
+      .verdict-headline {
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .verdict-sub {
+        font-size: 13px;
+      }
+
+      .score-box {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .score-ring,
+      .score-ring svg {
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+      }
+
+      .score-value {
+        font-size: 20px;
+      }
+
+      .score-caption {
+        margin-top: 0;
+        text-align: left;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .section {
+        margin-bottom: 18px;
+      }
+
+      .section-header {
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 15px;
+        line-height: 1.3;
+      }
+
+      .section-subtitle {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .card {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .kpi-grid .kpi-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .kpi-card {
+        padding: 14px 12px 12px;
+        border-radius: 12px;
+      }
+
+      .kpi-label {
+        font-size: 11.5px;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+
+      .kpi-main {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .kpi-value {
+        font-size: 21px;
+      }
+
+      .delta-pill {
+        font-size: 11px;
+        padding: 2px 7px;
+      }
+
+      .kpi-footer {
+        font-size: 11px;
+        padding-top: 6px;
+        line-height: 1.35;
+      }
+
+      .investment-strip {
+        padding: 14px 16px;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .investment-strip > div:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .inv-item-label {
+        font-size: 10.5px;
+      }
+
+      .inv-item-value {
+        font-size: 16px;
+      }
+
+      .funnel-grid,
+      .split-summary,
+      .insights-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .micro-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .micro-card {
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .micro-val {
+        font-size: 21px;
+      }
+
+      .micro-label {
+        font-size: 12.5px;
+      }
+
+      .error-health-strip {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .error-strip-stats {
+        justify-content: flex-start;
+        gap: 14px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+      }
+
+      .error-stat {
+        text-align: left;
+      }
+
+      .error-stat-val {
+        font-size: 18px;
+      }
+
+      .depth-row {
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .depth-bar-col {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .depth-metrics {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        order: 4;
+        padding-top: 6px;
+        border-top: 1px solid rgba(15, 23, 42, 0.07);
+      }
+
+      .depth-users-box {
+        text-align: left;
+      }
+
+      .drop-pill {
+        min-width: 0;
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      .funnel-stage {
+        padding: 14px;
+        gap: 8px;
+      }
+
+      .funnel-users {
+        font-size: 24px;
+      }
+
+      .funnel-routes {
+        font-size: 11px;
+      }
+
+      .funnel-meta {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        font-size: 11.5px;
+      }
+
+      .chart-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .chart-legend {
+        gap: 8px 14px;
+        font-size: 11.5px;
+      }
+
+      .segmented {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .segmented button {
+        padding: 8px 6px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .mobile-scroll-hint {
+        display: flex;
+      }
+
+      #dailyChartSvg {
+        width: 760px;
+        min-width: 760px;
+      }
+
+      .split-box {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .split-val {
+        font-size: 17px;
+      }
+
+      .split-bar-track {
+        margin-bottom: 14px;
+      }
+
+      table {
+        font-size: 12.5px;
+      }
+
+      th {
+        font-size: 10.5px;
+        padding: 8px;
+      }
+
+      td {
+        padding: 10px 8px;
+      }
+
+      .table-channels td:first-child {
+        min-width: 150px;
+      }
+
+      .page-title {
+        font-size: 12.5px;
+        line-height: 1.35;
+        min-width: 165px;
+      }
+
+      .page-path {
+        font-size: 11px;
+      }
+
+      .inline-bar-track {
+        max-width: 120px;
+      }
+
+      .device-list {
+        gap: 14px;
+      }
+
+      .device-row-top {
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      .device-meta {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        font-size: 11.5px;
+      }
+
+      .insight-card {
+        padding: 14px 15px;
+      }
+
+      .insight-title {
+        font-size: 14px;
+      }
+
+      .insight-body {
+        font-size: 13px;
+      }
+
+      .report-footer {
+        margin-top: 22px;
+        padding-top: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 11.5px;
+        line-height: 1.5;
+        word-break: break-word;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-card {
+        padding: 12px 10px;
+      }
+      .kpi-value {
+        font-size: 19px;
+      }
+      .delta-pill {
+        font-size: 10.5px;
+        padding: 2px 6px;
+      }
+      .micro-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Print / PDF */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .btn-print,
+      .segmented,
+      .mobile-scroll-hint {
+        display: none !important;
+      }
+      #dailyChartSvg {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .card,
+      .kpi-card,
+      .funnel-stage,
+      .verdict-card,
+      .insight-card,
+      .report-header {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+
+    <!-- Cabeçalho Executivo -->
+    <header class="report-header">
+      <div>
+        <div class="brand-kicker">
+          <span class="status-dot "></span>
+          Google Analytics 4 • Dados Oficiais
+        </div>
+        <h1 class="report-title">
+          Performance de Marketing — Negoc<span class="brand-ia">IA</span> Gestão
+        </h1>
+        <div class="site-meta-line">
+          <a class="site-link" href="https://www.negociagestao.com.br/" target="_blank" rel="noopener noreferrer">https://www.negociagestao.com.br/</a>
+          <span class="tag-chip">G-BWE8L92FPE</span>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="meta-pills">
+          
+          <span class="meta-pill">Hoje (parcial até 08:33): <strong>11/12/2026</strong></span>
+          
+          <span class="meta-pill">Últimos 7d: <strong>05/12 a 11/12/2026</strong></span>
+        </div>
+        <button class="btn-print" onclick="window.print()" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Exportar PDF / Imprimir
+        </button>
+      </div>
+    </header>
+
+    <!-- Veredito Executivo -->
+    <section class="verdict-card neutral">
+      <div>
+        <div class="verdict-badge neutral">Performance Estável</div>
+        <h2 class="verdict-headline">Volume semanal estável (Novo em usuários) com engajamento de 44,7%.</h2>
+        <p class="verdict-sub">O site mantém consistência de acessos. Vale testar criativos, segmentações e a conversão da Landing Page para /cadastro.</p>
+      </div>
+
+      <div class="score-box">
+        
+        
+        
+        <div class="score-ring">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#e2e8f0" stroke-width="7"></circle>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#2563eb" stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray="213.6"
+              stroke-dashoffset="66.2"></circle>
+          </svg>
+          <div class="score-value">
+            69
+            <span>/100</span>
+          </div>
+        </div>
+        <div class="score-caption">Índice de Marketing</div>
+      </div>
+    </section>
+
+    <!-- KPIs Diários -->
+    <section class="section">
+      <div class="section-header">
+        
+        <h2 class="section-title">Desempenho de Hoje (Parcial) — 11/12/2026</h2>
+        <span class="section-subtitle">Atualizado às 08:33 • Comparativo frente ao dia anterior fechado (10/12/2026)</span>
+        
+      </div>
+      <div class="kpi-grid">
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Usuários no Dia</div>
+          <div class="kpi-main">
+            <div class="kpi-value">2</div>
+            <span class="delta-pill down">
+              &#9660;
+              -90,0%
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 20</span>
+            <span>Média diária da semana: 16</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Novos Usuários</div>
+          <div class="kpi-main">
+            <div class="kpi-value">2</div>
+            <span class="delta-pill down">
+              &#9660;
+              -90,0%
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 20</span>
+            <span>100,0% do total do dia</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Sessões no Dia</div>
+          <div class="kpi-main">
+            <div class="kpi-value">2</div>
+            <span class="delta-pill down">
+              &#9660;
+              -90,5%
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 21</span>
+            <span>1,00 págs/sessão</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Taxa de Engajamento</div>
+          <div class="kpi-main">
+            <div class="kpi-value">100,0%</div>
+            <span class="delta-pill up">
+              &#9650;
+              +57,1 p.p.
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 42,9%</span>
+            <span>Rejeição estimada: 0,0%</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Tempo Médio Engajado</div>
+          <div class="kpi-main">
+            <div class="kpi-value">0m 26s</div>
+            <span class="delta-pill up">
+              &#9650;
+              +109,0%
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Anterior: 0m 12s</span>
+            <span>2 visualizações</span>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    <!-- KPIs Semanais -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Desempenho Semanal — Últimos 7 Dias (05/12 a 11/12/2026)</h2>
+        <span class="section-subtitle">Comparativo frente aos 7 dias anteriores (28/11 a 04/12/2026)</span>
+      </div>
+      <div class="kpi-grid">
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Usuários na Semana</div>
+          <div class="kpi-main">
+            <div class="kpi-value">113</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>0 recorrentes</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Novos Usuários (7d)</div>
+          <div class="kpi-main">
+            <div class="kpi-value">115</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>100,0% da audiência semanal</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Sessões na Semana</div>
+          <div class="kpi-main">
+            <div class="kpi-value">123</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>55 sessões engajadas</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Engajamento Semanal</div>
+          <div class="kpi-main">
+            <div class="kpi-value">44,7%</div>
+            <span class="delta-pill up">
+              &#9650;
+              +44,7 p.p.
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0,0%</span>
+            <span>Tempo médio: 0m 27s</span>
+          </div>
+        </article>
+        
+        <article class="kpi-card">
+          <div class="kpi-label">Visualizações de Página</div>
+          <div class="kpi-main">
+            <div class="kpi-value">245</div>
+            <span class="delta-pill up">
+              &#9650;
+              Novo
+            </span>
+          </div>
+          <div class="kpi-footer">
+            <span>Sem. anterior: 0</span>
+            <span>1,99 págs/sessão</span>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    
+
+    
+    <!-- Funil Oficial NegocIA Gestão (5 Etapas) -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Funil de Aquisição &amp; Produto — NegocIA Gestão (7 dias)</h2>
+            <p class="section-subtitle">Jornada completa: Landing Page → Abertura de Cadastro → Cadastro Concluído (<code>sign_up</code>) → Uso do App → Checkout</p>
+          </div>
+        </div>
+        <div class="funnel-grid">
+          
+          <article class="funnel-stage ">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 1</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Visitou Landing Page</div>
+              <div class="funnel-routes" title="/">/</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">112</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 100.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>Topo do funil</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage ">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 2</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Clicou / Abriu Cadastro</div>
+              <div class="funnel-routes" title="/cadastro">/cadastro</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">16</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 14.3%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>14,3% da etapa anterior</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage is-conversion">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 3</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Cadastro Concluído</div>
+              <div class="funnel-routes" title="evento sign_up">evento sign_up</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">4</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 8.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>25,0% da etapa anterior</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage ">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 4</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Uso do App</div>
+              <div class="funnel-routes" title="/dashboard, /fechamento, /vendas...">/dashboard, /fechamento, /vendas...</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">6</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 8.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>Inclui usuários recorrentes</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+          <article class="funnel-stage ">
+            <div>
+              <div class="funnel-top">
+                <span class="funnel-step-num">Etapa 5</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="funnel-label">Checkout / Assinatura</div>
+              <div class="funnel-routes" title="/checkout">/checkout</div>
+            </div>
+
+            <div>
+              <div class="funnel-num-row">
+                <div class="funnel-users">2</div>
+                <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+              </div>
+              <div class="funnel-bar-track" style="margin-top:8px;">
+                <div class="funnel-bar-fill" style="width: 8.0%;"></div>
+              </div>
+            </div>
+
+            <div class="funnel-meta">
+              <span>33,3% da etapa anterior</span>
+              <span>Ant.: 0</span>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+    
+
+    
+    <!-- Engajamento por Seção da Landing Page (evento section_view -> section_name) -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Engajamento por Seção da Landing Page (7 dias)</h2>
+            <p class="section-subtitle">Profundidade de rolagem via evento <code>section_view</code> (parâmetro <code>section_name</code>) para localizar onde o visitante perde interesse</p>
+          </div>
+          
+          <span class="section-subtitle">
+            Total <code>section_view</code>: <strong>56</strong> usuários • <strong>127</strong> visualizações
+          </span>
+          
+        </div>
+
+        
+        <div class="callout-strip warning">
+          <div>
+            <strong>Maior queda de rolagem: Hero (1ª Dobra) → Plataforma (-87,0%)</strong> —
+            40 de 46 usuários pararam antes de visualizar a seção Plataforma.
+          </div>
+        </div>
+        
+
+        <div class="section-depth-list">
+          
+          <div class="depth-row ">
+            <span class="depth-order">1</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Hero (1ª Dobra)</span>
+                <span class="code-chip">hero</span>
+              </div>
+              <div class="depth-desc">Topo da página e proposta de valor</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>100,0%</strong></span>
+                <span>Retenção anterior: <strong>100,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 100.0%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">46</div>
+                <div class="depth-users-sub">usuários (55 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                Início da página
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row biggest-drop">
+            <span class="depth-order">2</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Plataforma</span>
+                <span class="code-chip">plataforma</span>
+              </div>
+              <div class="depth-desc">Apresentação dos recursos do sistema</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>13,0%</strong></span>
+                <span>Retenção anterior: <strong>13,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 13.0%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">6</div>
+                <div class="depth-users-sub">usuários (6 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill biggest">
+                &#9888; Maior queda: -87,0% (-40)
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">3</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Calculadora</span>
+                <span class="code-chip">calculadora</span>
+              </div>
+              <div class="depth-desc">Simulador interativo de retorno</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>2,2%</strong></span>
+                <span>Retenção anterior: <strong>16,7%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 2.2%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">1</div>
+                <div class="depth-users-sub">usuários (1 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                -83,3% (-5)
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">4</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Plano &amp; Preço</span>
+                <span class="code-chip">plano</span>
+              </div>
+              <div class="depth-desc">Oferta, trial de 15 dias e assinatura</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>2,2%</strong></span>
+                <span>Retenção anterior: <strong>100,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 2.2%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">1</div>
+                <div class="depth-users-sub">usuários (1 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                Sem queda
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">5</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">FAQ</span>
+                <span class="code-chip">faq</span>
+              </div>
+              <div class="depth-desc">Perguntas frequentes e quebra de objeções</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>2,2%</strong></span>
+                <span>Retenção anterior: <strong>100,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 2.2%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">1</div>
+                <div class="depth-users-sub">usuários (1 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                Sem queda
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">6</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Vantagens</span>
+                <span class="code-chip">vantagens</span>
+              </div>
+              <div class="depth-desc">Bloco da Landing Page</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>6,5%</strong></span>
+                <span>Retenção anterior: <strong>100,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 6.5%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">3</div>
+                <div class="depth-users-sub">usuários (3 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                Sem queda
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">7</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Experiencia Preview</span>
+                <span class="code-chip">experiencia_preview</span>
+              </div>
+              <div class="depth-desc">Bloco da Landing Page</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>4,3%</strong></span>
+                <span>Retenção anterior: <strong>66,7%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 4.3%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">2</div>
+                <div class="depth-users-sub">usuários (2 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                -33,3% (-1)
+              </span>
+            </div>
+          </div>
+          
+          <div class="depth-row ">
+            <span class="depth-order">8</span>
+
+            <div class="depth-info">
+              <div class="depth-title-line">
+                <span class="depth-title">Footer</span>
+                <span class="code-chip">footer</span>
+              </div>
+              <div class="depth-desc">Bloco da Landing Page</div>
+            </div>
+
+            <div class="depth-bar-col">
+              <div class="depth-bar-head">
+                <span>Alcance vs topo: <strong>4,3%</strong></span>
+                <span>Retenção anterior: <strong>100,0%</strong></span>
+              </div>
+              <div class="depth-bar-track">
+                <div class="depth-bar-fill" style="width: 4.3%;"></div>
+              </div>
+            </div>
+
+            <div class="depth-metrics">
+              <div class="depth-users-box">
+                <div class="depth-users-val">2</div>
+                <div class="depth-users-sub">usuários (2 ev.)</div>
+              </div>
+              <span class="delta-pill up">Novo</span>
+              <span class="drop-pill ">
+                Sem queda
+              </span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+    
+
+    
+    <!-- Micro-conversões e Erros de Cadastro -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Micro-conversões &amp; Erros de Cadastro (7 dias)</h2>
+            <p class="section-subtitle">Sinais de intenção na Landing Page e monitoramento de fricção na Etapa 1 do cadastro</p>
+          </div>
+          <span class="section-subtitle">Total de micro-conversões: <strong>20</strong> eventos</span>
+        </div>
+
+        <div class="micro-grid">
+          
+          <article class="micro-card">
+            <div>
+              <div class="micro-top">
+                <span class="code-chip">cta_click</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="micro-label">Cliques em CTA</div>
+              <div class="micro-hint">Botões de chamada para ação na Landing Page</div>
+            </div>
+
+            <div class="micro-main">
+              <div class="micro-val">9</div>
+              <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+            </div>
+
+            <div class="micro-footer">
+              <span><strong>11</strong> eventos</span>
+              <span>8,0% da Landing</span>
+            </div>
+          </article>
+          
+          <article class="micro-card">
+            <div>
+              <div class="micro-top">
+                <span class="code-chip">calculator_used</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="micro-label">Calculadora Usada</div>
+              <div class="micro-hint">Interações com o simulador de ganhos</div>
+            </div>
+
+            <div class="micro-main">
+              <div class="micro-val">2</div>
+              <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+            </div>
+
+            <div class="micro-footer">
+              <span><strong>2</strong> eventos</span>
+              <span>1,8% da Landing</span>
+            </div>
+          </article>
+          
+          <article class="micro-card">
+            <div>
+              <div class="micro-top">
+                <span class="code-chip">faq_open</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="micro-label">FAQ Aberto</div>
+              <div class="micro-hint">Dúvidas expandidas pelos visitantes</div>
+            </div>
+
+            <div class="micro-main">
+              <div class="micro-val">1</div>
+              <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+            </div>
+
+            <div class="micro-footer">
+              <span><strong>6</strong> eventos</span>
+              <span>0,9% da Landing</span>
+            </div>
+          </article>
+          
+          <article class="micro-card">
+            <div>
+              <div class="micro-top">
+                <span class="code-chip">whatsapp_click</span>
+                <span class="delta-pill up">Novo</span>
+              </div>
+              <div class="micro-label">Cliques no WhatsApp</div>
+              <div class="micro-hint">Início de contato direto pelo WhatsApp</div>
+            </div>
+
+            <div class="micro-main">
+              <div class="micro-val">1</div>
+              <span style="font-size:12px;color:var(--text-muted);">usuários</span>
+            </div>
+
+            <div class="micro-footer">
+              <span><strong>1</strong> eventos</span>
+              <span>0,9% da Landing</span>
+            </div>
+          </article>
+          
+        </div>
+
+        
+        <div class="error-health-strip danger">
+          <div>
+            <div class="error-strip-head">
+              <span class="error-badge danger">Fricção Detectada</span>
+              <span class="code-chip">signup_step1_error</span>
+              <span class="delta-pill down">Novo</span>
+            </div>
+            <div class="error-strip-title">Erros no Cadastro — Etapa 1</div>
+            <div class="error-strip-sub">1 usuário(s) encontraram 1 erro(s) na Etapa 1 do cadastro nos últimos 7 dias.</div>
+          </div>
+
+          <div class="error-strip-stats">
+            <div class="error-stat">
+              <div class="error-stat-label">Usuários c/ Erro</div>
+              <div class="error-stat-val">1</div>
+            </div>
+            <div class="error-stat">
+              <div class="error-stat-label">Ocorrências</div>
+              <div class="error-stat-val">1</div>
+            </div>
+            <div class="error-stat">
+              <div class="error-stat-label">Taxa s/ /cadastro</div>
+              <div class="error-stat-val">6,2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- Gráfico de Evolução Diária (14 dias) -->
+    <section class="section">
+      <div class="card">
+        <div class="chart-toolbar">
+          <div>
+            <h2 class="section-title">Evolução Diária — Últimos 14 Dias</h2>
+            <p class="section-subtitle">Acompanhe o ritmo dia a dia entre a semana anterior e a semana atual</p>
+          </div>
+
+          <div class="chart-controls">
+            <div class="chart-legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#cbd5e1;"></span>
+                Semana Anterior
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#059669;"></span>
+                Semana Atual
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#0f172a;"></span>
+                Hoje (Parcial)
+              </span>
+            </div>
+
+            <div class="segmented" id="metricSwitcher" role="tablist" aria-label="Selecionar métrica do gráfico">
+              <button type="button" class="active" data-metric="users">Usuários</button>
+              <button type="button" data-metric="sessions">Sessões</button>
+              <button type="button" data-metric="new_users">Novos Usuários</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-scroll-hint" aria-hidden="true">← Deslize o gráfico para ver os 14 dias →</div>
+        <div class="chart-wrap" id="chartWrap">
+          <div class="chart-scroll" id="chartScroll">
+            <svg id="dailyChartSvg" viewBox="0 0 1080 300" aria-label="Gráfico de evolução diária dos últimos 14 dias"></svg>
+          </div>
+          <div id="chartTooltip" class="chart-tooltip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canais de Aquisição (Mídia Paga vs Orgânico) -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Canais de Aquisição — Retorno por Origem de Tráfego (7 dias)</h2>
+            <p class="section-subtitle">Comparação entre tráfego pago e canais orgânicos para medir o efeito das campanhas</p>
+          </div>
+        </div>
+
+        <div class="split-summary">
+          <div class="split-box">
+            <div>
+              <div class="split-label">Mídia Paga (Meta Ads, Google Ads, etc.)</div>
+              <div class="split-val">102 usuários <span style="font-size:13px;font-weight:600;color:#64748b;">(89,5%)</span></div>
+            </div>
+            <span class="delta-pill up">Novo</span>
+          </div>
+          <div class="split-box">
+            <div>
+              <div class="split-label">Tráfego Orgânico, Direto e Referências</div>
+              <div class="split-val">12 usuários <span style="font-size:13px;font-weight:600;color:#64748b;">(10,5%)</span></div>
+            </div>
+            <span class="delta-pill up">Novo</span>
+          </div>
+        </div>
+
+        <div class="split-bar-track" aria-label="Proporção entre mídia paga e tráfego orgânico">
+          <div class="split-bar-paid" style="width: 89.5%;"></div>
+          <div class="split-bar-organic" style="width: 10.5%;"></div>
+        </div>
+
+        <div class="mobile-scroll-hint" aria-hidden="true">Deslize a tabela para o lado →</div>
+        <div class="table-wrap">
+          <table class="table-channels">
+            <thead>
+              <tr>
+                <th>Canal de Origem</th>
+                <th>Tipo</th>
+                <th class="num">Usuários (7d)</th>
+                <th class="num">Sem. Anterior</th>
+                <th class="num">Variação</th>
+                <th class="num">Participação</th>
+                <th class="num">Sessões</th>
+                <th class="num">Engajamento</th>
+                <th class="num">Tempo Médio</th>
+                <th class="num">Eventos-Chave</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td><strong>Mídia Paga Social (Meta/Instagram)</strong></td>
+                <td>
+                  <span class="cat-tag paid">Mídia Paga</span>
+                </td>
+                <td class="num"><strong>102</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">89,5%</td>
+                <td class="num">104</td>
+                <td class="num">39,4%</td>
+                <td class="num">0m 18s</td>
+                <td class="num">0</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Tráfego Direto</strong></td>
+                <td>
+                  <span class="cat-tag organic">Orgânico / Direto</span>
+                </td>
+                <td class="num"><strong>8</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">7,0%</td>
+                <td class="num">14</td>
+                <td class="num">64,3%</td>
+                <td class="num">1m 39s</td>
+                <td class="num">0</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Redes Sociais Orgânicas</strong></td>
+                <td>
+                  <span class="cat-tag organic">Orgânico / Direto</span>
+                </td>
+                <td class="num"><strong>3</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">2,6%</td>
+                <td class="num">3</td>
+                <td class="num">100,0%</td>
+                <td class="num">0m 56s</td>
+                <td class="num">0</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Referência (Outros Sites)</strong></td>
+                <td>
+                  <span class="cat-tag organic">Orgânico / Direto</span>
+                </td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num" style="color:var(--text-muted);">0</td>
+                <td class="num">
+                  <span class="delta-pill up">Novo</span>
+                </td>
+                <td class="num">0,9%</td>
+                <td class="num">2</td>
+                <td class="num">100,0%</td>
+                <td class="num">4m 19s</td>
+                <td class="num">0</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Páginas Mais Acessadas e Dispositivos -->
+    <section class="section two-col">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Páginas Mais Visitadas (Últimos 7 Dias)</h2>
+            <p class="section-subtitle">Desempenho por rota do site e do aplicativo</p>
+          </div>
+        </div>
+        <div class="mobile-scroll-hint" aria-hidden="true">Deslize a tabela para o lado →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Página</th>
+                <th class="num">Usuários</th>
+                <th class="num">Visualizações</th>
+                <th class="num">Engajamento</th>
+                <th class="num">Tempo Médio</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Controle de Caixa e Taxas de Maquininha para Comércio</div>
+                  <div class="page-path">/</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>70</strong></td>
+                <td class="num">112</td>
+                <td class="num">50,0%</td>
+                <td class="num">0m 08s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Consultor Financeiro Inteligente e Lucro Real para PMEs</div>
+                  <div class="page-path">/</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 61.4%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>43</strong></td>
+                <td class="num">53</td>
+                <td class="num">30,2%</td>
+                <td class="num">0m 09s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Cadastro de Empresa | NegocIA Gestão | NegocIA Gestão</div>
+                  <div class="page-path">/cadastro</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 22.9%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>16</strong></td>
+                <td class="num">28</td>
+                <td class="num">100,0%</td>
+                <td class="num">1m 05s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Controle de Caixa e Taxas de Maquininha para Comércio</div>
+                  <div class="page-path">/dashboard</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 5.7%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>4</strong></td>
+                <td class="num">9</td>
+                <td class="num">100,0%</td>
+                <td class="num">0m 51s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Controle de Caixa e Taxas de Maquininha para Comércio</div>
+                  <div class="page-path">/login</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 5.7%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>4</strong></td>
+                <td class="num">20</td>
+                <td class="num">100,0%</td>
+                <td class="num">1m 06s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Consultor Financeiro Inteligente e Lucro Real para PMEs</div>
+                  <div class="page-path">/login</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 4.3%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>3</strong></td>
+                <td class="num">3</td>
+                <td class="num">100,0%</td>
+                <td class="num">0m 45s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Controle de Caixa e Taxas de Maquininha para Comércio</div>
+                  <div class="page-path">/checkout</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 2.9%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">4</td>
+                <td class="num">100,0%</td>
+                <td class="num">0m 22s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Consultor Financeiro Inteligente e Lucro Real para PMEs</div>
+                  <div class="page-path">/dashboard</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 2.9%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">5</td>
+                <td class="num">100,0%</td>
+                <td class="num">1m 22s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Fechamento Diário | NegocIA Gestão | NegocIA Gestão</div>
+                  <div class="page-path">/fechamento</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 2.9%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">2</td>
+                <td class="num">100,0%</td>
+                <td class="num">0m 10s</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">NegocIA Gestão • Consultor Financeiro Inteligente e Lucro Real para PMEs</div>
+                  <div class="page-path">/vendas</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 2.9%;"></div>
+                  </div>
+                </td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">5</td>
+                <td class="num">66,7%</td>
+                <td class="num">0m 11s</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">Acesso por Dispositivo</h2>
+            <p class="section-subtitle">Perfil técnico da audiência semanal</p>
+          </div>
+        </div>
+        <div class="device-list">
+          
+          <div>
+            <div class="device-row-top">
+              <span class="device-name">Celular (Mobile)</span>
+              <span><strong>87,7%</strong></span>
+            </div>
+            <div class="device-bar">
+              <div class="device-bar-fill" style="width: 87.7%;"></div>
+            </div>
+            <div class="device-meta">
+              <span>100 usuários • 104 sessões</span>
+              <span>Engaj.: 41,3%</span>
+            </div>
+          </div>
+          
+          <div>
+            <div class="device-row-top">
+              <span class="device-name">Computador (Desktop)</span>
+              <span><strong>11,4%</strong></span>
+            </div>
+            <div class="device-bar">
+              <div class="device-bar-fill" style="width: 11.4%;"></div>
+            </div>
+            <div class="device-meta">
+              <span>13 usuários • 19 sessões</span>
+              <span>Engaj.: 63,2%</span>
+            </div>
+          </div>
+          
+          <div>
+            <div class="device-row-top">
+              <span class="device-name">Tablet</span>
+              <span><strong>0,9%</strong></span>
+            </div>
+            <div class="device-bar">
+              <div class="device-bar-fill" style="width: 0.9%;"></div>
+            </div>
+            <div class="device-meta">
+              <span>1 usuários • 1 sessões</span>
+              <span>Engaj.: 100,0%</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Localidade / Cidades dos Usuários -->
+    <section class="section">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Localidade dos Usuários — Principais Cidades (Últimos 7 Dias)</h2>
+            <p class="section-subtitle">Distribuição geográfica de quem acessou o site para validar a segmentação regional das campanhas</p>
+          </div>
+        </div>
+        <div class="mobile-scroll-hint" aria-hidden="true">Deslize a tabela para o lado →</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cidade</th>
+                <th>Estado / País</th>
+                <th class="num">Usuários</th>
+                <th class="num">Participação</th>
+                <th class="num">Sessões</th>
+                <th class="num">Engajamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Sao Paulo</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 100.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Sao Paulo • Brasil</td>
+                <td class="num"><strong>6</strong></td>
+                <td class="num">18,2%</td>
+                <td class="num">6</td>
+                <td class="num">50,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Natal</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 66.7%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Rio Grande do Norte • Brasil</td>
+                <td class="num"><strong>4</strong></td>
+                <td class="num">12,1%</td>
+                <td class="num">4</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Rio de Janeiro</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 66.7%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Rio de Janeiro • Brasil</td>
+                <td class="num"><strong>4</strong></td>
+                <td class="num">12,1%</td>
+                <td class="num">5</td>
+                <td class="num">20,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Sorocaba</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 50.0%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Sao Paulo • Brasil</td>
+                <td class="num"><strong>3</strong></td>
+                <td class="num">9,1%</td>
+                <td class="num">11</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Não identificada</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Ceara • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">50,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Não identificada</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Maranhao • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">50,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Araraquara</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Sao Paulo • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">50,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Ashburn</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Virginia • United States</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Belem</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Para • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">100,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Campina Grande</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Paraiba • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">3</td>
+                <td class="num">66,7%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Florianopolis</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Santa Catarina • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">50,0%</td>
+              </tr>
+              
+              <tr>
+                <td>
+                  <div class="page-title">Itapecerica da Serra</div>
+                  <div class="inline-bar-track">
+                    <div class="inline-bar-fill" style="width: 33.3%;"></div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">Sao Paulo • Brasil</td>
+                <td class="num"><strong>2</strong></td>
+                <td class="num">6,1%</td>
+                <td class="num">2</td>
+                <td class="num">0,0%</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnóstico Automático -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Diagnóstico Executivo &amp; Pontos de Ação</h2>
+        <span class="section-subtitle">Leitura automática gerada a partir dos indicadores diários, semanais e do funil</span>
+      </div>
+      <div class="insights-grid">
+        
+        <article class="insight-card positive">
+          <div class="insight-tag">Funil NegocIA Gestão</div>
+          <h3 class="insight-title">14,3% dos visitantes da Landing abriram /cadastro</h3>
+          <p class="insight-body">Foram 16 usuários em /cadastro (Novo vs semana anterior) a partir de 112 visitantes na página inicial. Destes, 4 concluíram o cadastro (evento sign_up — 25,0% de conclusão). Na ponta final, 2 usuários chegaram em /checkout.</p>
+        </article>
+        
+        <article class="insight-card warning">
+          <div class="insight-tag">Fricção no Cadastro</div>
+          <h3 class="insight-title">1 erro(s) na Etapa 1 do cadastro (1 usuário(s))</h3>
+          <p class="insight-body">O evento signup_step1_error atingiu 6,2% dos visitantes de /cadastro. Revise validações de formulário, máscaras de campo e mensagens de erro para evitar abandono antes do sign_up.</p>
+        </article>
+        
+        <article class="insight-card warning">
+          <div class="insight-tag">Rolagem na Landing Page</div>
+          <h3 class="insight-title">Maior queda de rolagem: Hero (1ª Dobra) → Plataforma (-87,0%)</h3>
+          <p class="insight-body">40 de 46 usuários pararam antes de visualizar a seção Plataforma. Avalie clareza da transição entre Hero (1ª Dobra) e Plataforma e posicione CTAs antes da maior perda.</p>
+        </article>
+        
+        <article class="insight-card positive">
+          <div class="insight-tag">Investimento em Mídia</div>
+          <h3 class="insight-title">Mídia paga respondeu por 89,5% dos usuários (Novo)</h3>
+          <p class="insight-body">Canais pagos trouxeram 102 usuários na semana. Use UTMs consistentes nos anúncios do Meta Ads e Google Ads para medir exatamente qual campanha gera mais cadastros.</p>
+        </article>
+        
+        <article class="insight-card warning">
+          <div class="insight-tag">Oportunidade de Otimização</div>
+          <h3 class="insight-title">Taxa de engajamento em 44,7% pode melhorar</h3>
+          <p class="insight-body">Quando o engajamento fica abaixo de 60%, parte do orçamento de marketing pode estar indo para cliques pouco qualificados. Revise a segmentação dos anúncios e a primeira dobra da Landing Page no celular.</p>
+        </article>
+        
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <div>
+        <strong>NegocIA Gestão</strong> • Propriedade GA4: <code>567648552</code> • Tag: <code>G-BWE8L92FPE</code>
+      </div>
+      <div>
+        Relatório gerado automaticamente em 11/12/2026 às 08:33
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const series = [{"index": 0, "date_iso": "2026-11-28", "date_short": "28/11", "weekday": "Sáb", "weekday_full": "Sábado", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 1, "date_iso": "2026-11-29", "date_short": "29/11", "weekday": "Dom", "weekday_full": "Domingo", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 2, "date_iso": "2026-11-30", "date_short": "30/11", "weekday": "Seg", "weekday_full": "Segunda-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 3, "date_iso": "2026-12-01", "date_short": "01/12", "weekday": "Ter", "weekday_full": "Terça-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 4, "date_iso": "2026-12-02", "date_short": "02/12", "weekday": "Qua", "weekday_full": "Quarta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 5, "date_iso": "2026-12-03", "date_short": "03/12", "weekday": "Qui", "weekday_full": "Quinta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 6, "date_iso": "2026-12-04", "date_short": "04/12", "weekday": "Sex", "weekday_full": "Sexta-feira", "is_current_week": false, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 7, "date_iso": "2026-12-05", "date_short": "05/12", "weekday": "Sáb", "weekday_full": "Sábado", "is_current_week": true, "users": 0, "new_users": 0, "sessions": 0, "engagement_rate": 0.0, "views": 0}, {"index": 8, "date_iso": "2026-12-06", "date_short": "06/12", "weekday": "Dom", "weekday_full": "Domingo", "is_current_week": true, "users": 7, "new_users": 7, "sessions": 7, "engagement_rate": 42.9, "views": 10}, {"index": 9, "date_iso": "2026-12-07", "date_short": "07/12", "weekday": "Seg", "weekday_full": "Segunda-feira", "is_current_week": true, "users": 33, "new_users": 33, "sessions": 34, "engagement_rate": 29.4, "views": 61}, {"index": 10, "date_iso": "2026-12-08", "date_short": "08/12", "weekday": "Ter", "weekday_full": "Terça-feira", "is_current_week": true, "users": 29, "new_users": 31, "sessions": 37, "engagement_rate": 59.5, "views": 107}, {"index": 11, "date_iso": "2026-12-09", "date_short": "09/12", "weekday": "Qua", "weekday_full": "Quarta-feira", "is_current_week": true, "users": 22, "new_users": 22, "sessions": 22, "engagement_rate": 40.9, "views": 31}, {"index": 12, "date_iso": "2026-12-10", "date_short": "10/12", "weekday": "Qui", "weekday_full": "Quinta-feira", "is_current_week": true, "users": 20, "new_users": 20, "sessions": 21, "engagement_rate": 42.9, "views": 34}, {"index": 13, "date_iso": "2026-12-11", "date_short": "11/12", "weekday": "Sex", "weekday_full": "Sexta-feira", "is_current_week": true, "users": 2, "new_users": 2, "sessions": 2, "engagement_rate": 100.0, "views": 2}];
+      const svg = document.getElementById("dailyChartSvg");
+      const chartWrap = document.getElementById("chartWrap");
+      const chartScroll = document.getElementById("chartScroll");
+      const tooltip = document.getElementById("chartTooltip");
+      const switcher = document.getElementById("metricSwitcher");
+
+      if (!svg || !Array.isArray(series) || series.length === 0) return;
+
+      let activeMetric = "users";
+      let pinnedIndex = null;
+
+      function hideTooltip() {
+        pinnedIndex = null;
+        tooltip.classList.remove("visible");
+        svg.querySelectorAll("rect[data-bar]").forEach((r) => r.setAttribute("opacity", "1"));
+      }
+
+      function formatInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function renderChart(metric) {
+        const W = 1080;
+        const H = 300;
+        const pad = { top: 28, right: 24, bottom: 54, left: 54 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const values = series.map((d) => Number(d[metric] || 0));
+        const rawMax = Math.max(...values, 10);
+        const step = Math.pow(10, Math.floor(Math.log10(rawMax)));
+        const maxVal = Math.ceil(rawMax / (step / 2)) * (step / 2);
+
+        const currWeekVals = series.filter((d) => d.is_current_week).map((d) => Number(d[metric] || 0));
+        const currAvg = currWeekVals.length
+          ? currWeekVals.reduce((a, b) => a + b, 0) / currWeekVals.length
+          : 0;
+
+        const ns = "http://www.w3.org/2000/svg";
+        svg.innerHTML = "";
+
+        function el(tag, attrs, textContent) {
+          const node = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs || {})) {
+            node.setAttribute(k, String(v));
+          }
+          if (textContent !== undefined) node.textContent = textContent;
+          return node;
+        }
+
+        const gridTicks = 4;
+        for (let i = 0; i <= gridTicks; i++) {
+          const frac = i / gridTicks;
+          const val = maxVal * (1 - frac);
+          const y = pad.top + plotH * frac;
+
+          svg.appendChild(
+            el("line", {
+              x1: pad.left,
+              y1: y,
+              x2: W - pad.right,
+              y2: y,
+              stroke: i === gridTicks ? "#cbd5e1" : "#eef2f6",
+              "stroke-width": 1
+            })
+          );
+
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: pad.left - 10,
+                y: y + 4,
+                "text-anchor": "end",
+                fill: "#64748b",
+                "font-size": 11.5,
+                "font-weight": 500
+              },
+              formatInt(val)
+            )
+          );
+        }
+
+        const n = series.length;
+        const slotW = plotW / n;
+        const barW = Math.min(44, slotW * 0.58);
+
+        const splitIdx = series.findIndex((d) => d.is_current_week);
+        if (splitIdx > 0) {
+          const splitX = pad.left + splitIdx * slotW;
+          svg.appendChild(
+            el("line", {
+              x1: splitX,
+              y1: pad.top - 10,
+              x2: splitX,
+              y2: pad.top + plotH,
+              stroke: "#94a3b8",
+              "stroke-width": 1,
+              "stroke-dasharray": "4 4"
+            })
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: splitX - 8,
+                y: pad.top - 14,
+                "text-anchor": "end",
+                fill: "#64748b",
+                "font-size": 11,
+                "font-weight": 600
+              },
+              "← Semana Anterior"
+            )
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: splitX + 8,
+                y: pad.top - 14,
+                "text-anchor": "start",
+                fill: "#059669",
+                "font-size": 11,
+                "font-weight": 700
+              },
+              "Semana Atual →"
+            )
+          );
+        }
+
+        if (currAvg > 0 && splitIdx >= 0) {
+          const avgY = pad.top + plotH - (currAvg / maxVal) * plotH;
+          const startX = pad.left + splitIdx * slotW + 4;
+          svg.appendChild(
+            el("line", {
+              x1: startX,
+              y1: avgY,
+              x2: W - pad.right,
+              y2: avgY,
+              stroke: "#0f172a",
+              "stroke-width": 1.5,
+              "stroke-dasharray": "5 4",
+              opacity: 0.72
+            })
+          );
+          svg.appendChild(
+            el(
+              "text",
+              {
+                x: W - pad.right,
+                y: avgY - 6,
+                "text-anchor": "end",
+                fill: "#0f172a",
+                "font-size": 11,
+                "font-weight": 700
+              },
+              "Média 7d: " + formatInt(currAvg)
+            )
+          );
+        }
+
+        series.forEach((d, idx) => {
+          const val = Number(d[metric] || 0);
+          const barH = Math.max(2, (val / maxVal) * plotH);
+          const cx = pad.left + idx * slotW + slotW / 2;
+          const x = cx - barW / 2;
+          const y = pad.top + plotH - barH;
+          const isLast = idx === n - 1;
+
+          const fill = isLast ? "#0f172a" : d.is_current_week ? "#059669" : "#cbd5e1";
+
+          const g = el("g", { style: "cursor:pointer;" });
+
+          g.appendChild(
+            el("rect", {
+              x: pad.left + idx * slotW,
+              y: pad.top,
+              width: slotW,
+              height: plotH,
+              fill: "transparent"
+            })
+          );
+
+          const rect = el("rect", {
+            x: x,
+            y: y,
+            width: barW,
+            height: barH,
+            rx: 6,
+            fill: fill,
+            "data-bar": idx
+          });
+          g.appendChild(rect);
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: Math.max(pad.top + 10, y - 6),
+                "text-anchor": "middle",
+                fill: d.is_current_week ? "#0f172a" : "#64748b",
+                "font-size": 12,
+                "font-weight": isLast ? 800 : 600
+              },
+              formatInt(val)
+            )
+          );
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: pad.top + plotH + 18,
+                "text-anchor": "middle",
+                fill: isLast ? "#0f172a" : "#475569",
+                "font-size": 12,
+                "font-weight": isLast ? 700 : 500
+              },
+              d.date_short
+            )
+          );
+
+          g.appendChild(
+            el(
+              "text",
+              {
+                x: cx,
+                y: pad.top + plotH + 35,
+                "text-anchor": "middle",
+                fill: "#94a3b8",
+                "font-size": 11,
+                "font-weight": 500
+              },
+              d.weekday
+            )
+          );
+
+          function showTooltip() {
+            svg.querySelectorAll("rect[data-bar]").forEach((r) => r.setAttribute("opacity", "1"));
+            rect.setAttribute("opacity", "0.86");
+            const engFmt = Number(d.engagement_rate).toFixed(1).replace(".", ",") + "%";
+            tooltip.innerHTML =
+              '<div class="tooltip-title">' + d.weekday_full + " • " + d.date_short + "</div>" +
+              '<div class="tooltip-row"><span>Usuários:</span><strong>' + formatInt(d.users) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Novos usuários:</span><strong>' + formatInt(d.new_users) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Sessões:</span><strong>' + formatInt(d.sessions) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Visualizações:</span><strong>' + formatInt(d.views) + "</strong></div>" +
+              '<div class="tooltip-row"><span>Engajamento:</span><strong>' + engFmt + "</strong></div>";
+
+            const svgRect = svg.getBoundingClientRect();
+            const wrapW = (chartWrap && chartWrap.clientWidth) || svgRect.width || W;
+            const scrollLeft = (chartScroll && chartScroll.scrollLeft) || 0;
+            const scaleX = svgRect.width / W;
+            const scaleY = svgRect.height / H;
+            const rawX = cx * scaleX - scrollLeft;
+            const tipX = Math.max(98, Math.min(wrapW - 98, rawX));
+            const tipY = Math.max(16, y * scaleY);
+            tooltip.style.left = tipX + "px";
+            tooltip.style.top = tipY + "px";
+            tooltip.classList.add("visible");
+          }
+
+          g.addEventListener("mouseenter", function () {
+            if (pinnedIndex === null) showTooltip();
+          });
+
+          g.addEventListener("mouseleave", function () {
+            if (pinnedIndex === null) hideTooltip();
+          });
+
+          g.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (pinnedIndex === idx) {
+              hideTooltip();
+            } else {
+              pinnedIndex = idx;
+              showTooltip();
+            }
+          });
+
+          svg.appendChild(g);
+        });
+      }
+
+      document.addEventListener("click", function () {
+        if (pinnedIndex !== null) hideTooltip();
+      });
+
+      if (chartScroll) {
+        chartScroll.addEventListener("scroll", function () {
+          if (tooltip.classList.contains("visible")) hideTooltip();
+        }, { passive: true });
+      }
+
+      switcher.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          switcher.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          activeMetric = this.dataset.metric;
+          hideTooltip();
+          renderChart(activeMetric);
+        });
+      });
+
+      renderChart(activeMetric);
+
+      if (chartScroll && chartScroll.scrollWidth > chartScroll.clientWidth) {
+        chartScroll.scrollLeft = chartScroll.scrollWidth;
+      }
+    })();
+  </script>
+</body>
+</html>
