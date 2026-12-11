@@ -1,0 +1,16 @@
+# Credenciais e variáveis sensíveis (NUNCA versionar)
+.env
+credenciais/
+*.json
+
+# Ambiente virtual e caches Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Relatórios gerados e logs
+relatorios/
+logs/
+airflow/logs/
